@@ -17,8 +17,9 @@ try{
  assert.equal(await page.locator('#cartBadge').textContent(),'1');assert.equal(await page.locator('#checkoutForm [name="name"]').inputValue(),'課程測試');
  await page.locator('#checkoutForm button[type="submit"]').click();await page.waitForFunction(()=>!document.querySelector('#successView').classList.contains('hidden'));
  assert.equal(requests[0].requestId,requests[1].requestId);assert.equal(await page.locator('#okNo').textContent(),'JF261127-001');assert.equal(await page.locator('#cartBadge').textContent(),'0');
- await page.locator('#okTrackBtn').click();await page.waitForFunction(()=>!document.querySelector('#trackResult').classList.contains('hidden'));
- assert.equal(requests[2].action,'track');assert.equal(await page.locator('#trNo').textContent(),'JF261127-001');assert.deepEqual(errors,[]);
+ await page.locator('#okTrackBtn').click();await page.waitForURL(/track\.html\?no=JF261127-001$/);await page.waitForFunction(()=>!document.querySelector('#trackResult').classList.contains('hidden'));
+ assert.equal(requests[2].action,'track');assert.equal(await page.locator('#trNo').textContent(),'JF261127-001');assert.equal(await page.locator('#trStatus').textContent(),'已收到');
+ await page.locator('#trackRefresh').click();await page.waitForFunction(()=>!document.querySelector('#trackRefresh').disabled);assert.equal(requests[3].action,'track');assert.deepEqual(errors,[]);
  console.log('PASS: simulated GAS checkout, failed-response retry retains request ID/cart/form, confirmed success clears cart, track readback');
  await context.close();
 }finally{await browser.close();}

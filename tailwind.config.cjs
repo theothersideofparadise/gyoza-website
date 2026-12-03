@@ -13,4 +13,4 @@ module.exports = {
       }
     }
   };
-module.exports.content = ["./index.html", "./assets/*.js"];
+module.exports.content = ["./index.html", "./track.html", "./assets/*.js"];

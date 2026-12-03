@@ -17,6 +17,7 @@
 | 檔案 | 用途 |
 |---|---|
 | index.html | 前台與商品、購物車、結帳介面 |
+| track.html | 顧客訂單查詢分頁：品項、金額、狀態、更新時間與「重新查詢」。顧客端四種狀態對應後端：新訂單→已收到、製作中→製作中、待取餐/配送中→可取餐、已完成→已完成；已取消另顯示提示 |
 | assets/order-config.js | 公開後端選擇與 GAS 部署網址 |
 | assets/order-client.js | Supabase/GAS 轉接、可讀回應驗證、GAS 重試識別 |
 | gas/Code.gs / appsscript.json | Google Apps Script 後端及設定 |

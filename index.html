@@ -81,8 +81,6 @@
 </head>
 <body class="antialiased">
 
-<script src="assets/order-config.js?v=11"></script>
-<script src="assets/order-client.js?v=11"></script>
 
 <!-- ===================== HEADER ===================== -->
 <header id="header" class="fixed inset-x-0 top-0 z-40 transition-colors duration-300">
@@ -98,7 +96,7 @@
       <a href="#menu" class="nav-link hover:text-ember-500 transition">線上點餐</a>
       <a href="#gifts" class="nav-link hover:text-ember-500 transition">冷凍禮盒</a>
       <a href="#locations" class="nav-link hover:text-ember-500 transition">門市據點</a>
-      <a href="#track" class="nav-link hover:text-ember-500 transition">訂單查詢</a>
+      <a href="track.html" class="nav-link hover:text-ember-500 transition">訂單查詢</a>
       <a href="#contact" class="nav-link hover:text-ember-500 transition">聯絡我們</a>
     </nav>
 
@@ -122,7 +120,7 @@
       <a href="#menu" class="m-link py-3 border-b border-wood-100">線上點餐</a>
       <a href="#gifts" class="m-link py-3 border-b border-wood-100">冷凍禮盒</a>
       <a href="#locations" class="m-link py-3 border-b border-wood-100">門市據點</a>
-      <a href="#track" class="m-link py-3 border-b border-wood-100">訂單查詢</a>
+      <a href="track.html" class="m-link py-3 border-b border-wood-100">訂單查詢</a>
       <a href="#contact" class="m-link py-3 border-b border-wood-100">聯絡我們</a>
       <a href="#menu" class="m-link mt-3 mb-1 rounded-full bg-ember-500 py-3 text-center font-bold text-white">立即點餐</a>
     </nav>
@@ -303,37 +301,16 @@
 </section>
 
 <!-- ===================== ORDER TRACKING ===================== -->
-<section id="track" class="bg-white py-20 lg:py-28">
+<section id="track" class="bg-white py-16 lg:py-20">
   <div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
-    <div class="reveal text-center">
-      <p class="text-sm font-bold tracking-[.3em] text-ember-500">ORDER STATUS</p>
-      <h2 class="mt-3 font-serif text-3xl font-black sm:text-4xl">訂單查詢</h2>
-      <p class="mt-3 text-sm text-wood-500">輸入送出訂單後取得的訂單編號,即可查看製作進度。</p>
-    </div>
-    <form id="trackForm" class="mt-8 flex flex-col gap-3 sm:flex-row" novalidate>
-      <input id="trackNo" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="訂單編號" placeholder="例:JF251022-001"
-             class="min-w-0 flex-1 rounded-full border border-wood-100 bg-cream-50 px-5 py-3 outline-none focus:border-ember-500 focus:ring-2 focus:ring-ember-500/30">
-      <button type="submit" class="rounded-full bg-ember-500 px-8 py-3 font-bold text-white transition hover:bg-ember-600 disabled:opacity-60">查詢</button>
-    </form>
-    <p id="trackError" class="mt-4 hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"></p>
-
-    <div id="trackResult" class="mt-6 hidden rounded-3xl border border-wood-100 bg-cream-50 p-6 shadow-sm sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div><p class="text-xs text-wood-500">訂單編號</p><p id="trNo" class="text-lg font-bold"></p></div>
-        <span id="trStatus" class="rounded-full px-4 py-1.5 text-sm font-bold"></span>
+    <div class="reveal flex flex-col items-center gap-5 rounded-3xl border border-wood-100 bg-cream-50 p-8 text-center shadow-sm sm:flex-row sm:text-left">
+      <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-ember-500 text-white"><i data-lucide="receipt-text" class="h-7 w-7"></i></span>
+      <div class="flex-1">
+        <p class="text-sm font-bold tracking-[.3em] text-ember-500">ORDER STATUS</p>
+        <h2 class="mt-1 font-serif text-2xl font-black">已送出訂單？查詢製作進度</h2>
+        <p class="mt-1 text-sm text-wood-500">輸入訂單編號，即可查看品項、金額、狀態與更新時間。</p>
       </div>
-      <ul id="trItems" class="mt-5 space-y-1 border-t border-wood-100 pt-4 text-sm"></ul>
-      <div class="mt-3 space-y-1 border-t border-wood-100 pt-3 text-sm">
-        <div class="flex justify-between"><span class="text-wood-500">小計</span><span id="trSub"></span></div>
-        <div class="flex justify-between"><span class="text-wood-500">運費 / 服務費</span><span id="trFee"></span></div>
-        <div class="flex justify-between pt-1 text-lg font-bold"><span>應付總額</span><span id="trTotal" class="text-ember-600"></span></div>
-      </div>
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-wood-100 pt-4">
-        <p class="text-xs text-wood-500">更新時間:<span id="trUpdated"></span></p>
-        <button id="trackRefresh" type="button" class="inline-flex items-center gap-2 rounded-full border border-wood-300/40 bg-white px-5 py-2 text-sm font-bold transition hover:border-ember-500 disabled:opacity-60">
-          <i data-lucide="refresh-cw" class="h-4 w-4"></i><span>重新查詢</span>
-        </button>
-      </div>
+      <a href="track.html" class="shrink-0 rounded-full bg-ember-500 px-8 py-3 font-bold text-white transition hover:bg-ember-600">前往訂單查詢</a>
     </div>
   </div>
 </section>
@@ -512,14 +489,9 @@
 /* ============================================================
    DATA
    ============================================================ */
-/* 訂單後端由 assets/order-config.js 選擇；目前已設定正式 GAS；Supabase 轉接保留供必要時回復。 */
-const ORDER_API = {
-  create: 'https://wbccrjibekqsygappslb.supabase.co/functions/v1/super-worker', // create-order
-  track:  'https://wbccrjibekqsygappslb.supabase.co/functions/v1/get-order'
-};
-/* Supabase Dashboard → Project Settings → API 的 anon（public）key。這是公開金鑰，可以放在前端；
-   ⚠️ 絕對不可貼 service_role / secret key。 */
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndiY2NyamliZWtxc3lnYXBwc2xiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2Mzg1MDYsImV4cCI6MjEwODIxNDUwNn0.uP36F1MvDC-fSAO4OpR6aFD9SZWuD02nCLwOacFO1I8';
+/* 訂單後端：Supabase Edge Functions（create-order / get-order） */
+const ORDER_API = { create: 'https://pggwhjurnqjvctldnqbm.supabase.co/functions/v1/create-order', track: 'https://pggwhjurnqjvctldnqbm.supabase.co/functions/v1/get-order' };
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBnZ3doanVybnFqdmN0bGRucWJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMTAwMzQsImV4cCI6MjExMTY4NjAzNH0.8ZHcZ27pNRpc7FEewDIbThCGCvRYh3wlVFYvnonaOP4'; // 請貼上 Supabase 的 anon public key（⚠️ 絕不可貼 service_role / secret key）
 
 const IMG = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=75`;
 
@@ -775,10 +747,24 @@ form.addEventListener('submit', e => {
   submitOrder(m);
 });
 
-/* GAS 使用可讀的 text/plain POST；不使用 no-cors，避免把 opaque 回應誤當成功。 */
-const orderClient = JianfuOrderApi.createClient({config:window.JIANFU_ORDER_CONFIG,endpoints:ORDER_API,anonKey:SUPABASE_ANON_KEY});
+/* 呼叫 Supabase Edge Function。HTTP 錯誤、網路錯誤、ok 不是 true 都會丟出錯誤，訊息以後端回傳的 error 為準。 */
 async function callOrderApi(url, body) {
-  return orderClient.send(url === ORDER_API.track ? 'track' : 'create', body);
+  if (!SUPABASE_ANON_KEY) throw new Error('網站尚未設定訂單服務');
+  let res, data = null;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'apikey': SUPABASE_ANON_KEY },
+      body: JSON.stringify(body)
+    });
+  } catch (_) {
+    const e = new Error('網路異常，無法確認訂單是否已送出。請先用「訂單查詢」或聯絡門市確認，避免重複下單。'); e.network = true; throw e;
+  }
+  try { data = await res.json(); } catch (_) {}
+  if (!res.ok || !data || data.ok !== true) {
+    throw new Error(data && typeof data.error === 'string' && data.error ? data.error : `訂單服務暫時無法使用（HTTP ${res.status}）`);
+  }
+  return data;
 }
 
 /* 透過設定的後端送單。金額與訂單編號一律以後端確認回傳為準。 */
@@ -798,7 +784,6 @@ async function submitOrder(m) {
     const res = await callOrderApi(ORDER_API.create, payload);
     // 只有後端確認建立成功才清空購物車
     $('#okNo').textContent = res.order_no;
-    $('#trackNo').value = res.order_no;
     try { localStorage.setItem('jf_last_order', res.order_no); } catch (_) {}
     $('#okMode').textContent = MODE_NAME[m];
     $('#okEta').textContent = res.eta || '—';
@@ -808,9 +793,7 @@ async function submitOrder(m) {
     modal.firstElementChild.scrollTop = 0; icons();
   } catch (e) {
     // 失敗時保留購物車與表單,也不自動重送(避免重複訂單)
-    err.textContent = e.network
-      ? (window.JIANFU_ORDER_CONFIG.provider === 'gas' ? '無法確認訂單是否已送出。請保持資料不變再試，系統會使用同一送單識別碼；也可聯絡門市確認。' : '網路異常，無法確認訂單是否已送出。請先用「訂單查詢」或聯絡門市確認，避免重複下單。')
-      : e.message;
+    err.textContent = e.message;
     err.classList.remove('hidden');
   } finally {
     submitting = false; btn.disabled = false; btn.textContent = '確認送出訂單';
@@ -818,73 +801,12 @@ async function submitOrder(m) {
 }
 
 /* ============================================================
-   ORDER TRACKING
+   ORDER TRACKING → track.html
    ============================================================ */
-const STATUS_STYLE = {
-  '新訂單': 'bg-amber-200 text-amber-900', '製作中': 'bg-orange-200 text-orange-900', '待取餐': 'bg-green-200 text-green-900',
-  '配送中': 'bg-sky-200 text-sky-900', '已完成': 'bg-gray-200 text-gray-800', '已取消': 'bg-red-200 text-red-900'
-};
-let lastTrackNo = '';
-
-function fmtTime(s) {
-  const d = new Date(s);
-  if (isNaN(d)) return s || '—';
-  const p = n => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
-}
-
-function renderTrack(o) {
-  $('#trNo').textContent = o.order_no;
-  const label = o.statusLabel || o.status; // 後端回傳英文狀態碼 status 與中文 statusLabel
-  const st = $('#trStatus'); st.textContent = label;
-  st.className = 'rounded-full px-4 py-1.5 text-sm font-bold ' + (STATUS_STYLE[label] || 'bg-gray-200 text-gray-800');
-  $('#trItems').innerHTML = '';
-  o.items.forEach(i => {
-    const li = document.createElement('li'); li.className = 'flex justify-between gap-3';
-    const a = document.createElement('span'); a.textContent = `${i.name} × ${i.qty}`;
-    const b = document.createElement('span'); b.className = 'shrink-0'; b.textContent = money(i.price * i.qty);
-    li.append(a, b); $('#trItems').appendChild(li);
-  });
-  $('#trSub').textContent = money(o.subtotal);
-  $('#trFee').textContent = o.fee ? money(o.fee) : '免費';
-  $('#trTotal').textContent = money(o.total);
-  $('#trUpdated').textContent = fmtTime(o.updatedAt);
-  $('#trackResult').classList.remove('hidden'); icons();
-}
-
-async function trackOrder(no, isRefresh) {
-  const err = $('#trackError'), btns = [$('#trackForm button'), $('#trackRefresh')];
-  no = String(no || '').trim().toUpperCase();
-  err.classList.add('hidden');
-  if (!/^JF\d{6}-\d{3,}$/.test(no)) {
-    err.textContent = '訂單編號格式不正確(例:JF251022-001)'; err.classList.remove('hidden'); return;
-  }
-  btns.forEach(b => b.disabled = true);
-  $('#trackRefresh span').textContent = '查詢中…';
-  try {
-    // get-order 只憑訂單編號查詢(查無時回 404「查無此訂單」)
-    const res = await callOrderApi(ORDER_API.track, { order_no: no });
-    lastTrackNo = res.order_no; $('#trackNo').value = res.order_no;
-    try { localStorage.setItem('jf_last_order', res.order_no); } catch (_) {}
-    renderTrack(res);
-    if (isRefresh) toast('已更新為最新狀態');
-  } catch (e) {
-    $('#trackResult').classList.add('hidden');
-    err.textContent = e.network ? '網路異常,請檢查連線後再試' : e.message;
-    err.classList.remove('hidden');
-  } finally {
-    btns.forEach(b => b.disabled = false);
-    $('#trackRefresh span').textContent = '重新查詢';
-  }
-}
-$('#trackForm').addEventListener('submit', e => { e.preventDefault(); trackOrder($('#trackNo').value, false); });
-$('#trackRefresh').addEventListener('click', () => trackOrder(lastTrackNo || $('#trackNo').value, true));
 $('#okTrackBtn').addEventListener('click', () => {
-  closeCheckout();
-  $('#track').scrollIntoView({ behavior: 'smooth' });
-  trackOrder($('#trackNo').value, false);
+  const no = $('#okNo').textContent.trim();
+  location.href = 'track.html' + (no ? '?no=' + encodeURIComponent(no) : '');
 });
-try { const last = localStorage.getItem('jf_last_order'); if (last) $('#trackNo').value = last; } catch (_) {}
 
 /* ============================================================
    LOCATIONS
